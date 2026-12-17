@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:insol8_mobile/models/legal_document.dart';
 import 'package:insol8_mobile/theme/app_colors.dart';
-import 'package:insol8_mobile/theme/app_spacing.dart';
-import 'package:insol8_mobile/widgets/app_page_header.dart';
+import 'package:insol8_mobile/theme/app_text_styles.dart';
 
 class LegalDocumentPage extends StatelessWidget {
   const LegalDocumentPage({super.key, required this.document});
@@ -12,38 +11,43 @@ class LegalDocumentPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bodyStyle = Theme.of(context).textTheme.bodyMedium
-        ?.copyWith(fontSize: 14, height: 1.5);
-    final headingStyle = Theme.of(context).textTheme.bodyMedium?.copyWith(
-      color: AppColors.ink,
-      fontSize: 16,
+    // Figma: Work Sans 10 body and 13 bold headings in #171310.
+    const text = Color(0xFF171310);
+    final bodyStyle = AppTextStyles.caption.copyWith(color: text);
+    final headingStyle = AppTextStyles.body.copyWith(
+      color: text,
       fontWeight: FontWeight.w700,
-      height: 1.3,
     );
 
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.pageHorizontal,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 41),
           child: Column(
             children: [
-              SizedBox(height: AppSpacing.pageHeaderTop),
-              AppInnerPageHeader(
-                title: document.title,
-                onBack: () => Navigator.of(context).maybePop(),
-                titleFontSize: 18,
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Transform.translate(
+                  offset: const Offset(-7, 0),
+                  child: IconButton(
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints.tightFor(
+                      width: 37,
+                      height: 37,
+                    ),
+                    style: IconButton.styleFrom(
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    icon: const Icon(Icons.arrow_back_ios_new, size: 22),
+                    color: Colors.black,
+                    tooltip: 'Back',
+                  ),
+                ),
               ),
-              const SizedBox(height: 2),
-              Text(
-                'Last updated: ${document.lastUpdated}',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium
-                    ?.copyWith(color: AppColors.body, fontSize: 12),
-              ),
-              const SizedBox(height: AppSpacing.sectionGap),
+              const SizedBox(height: 13),
               Expanded(
                 child: ScrollConfiguration(
                   behavior: ScrollConfiguration.of(context)
@@ -52,9 +56,25 @@ class LegalDocumentPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Center(
+                          child: Text(
+                            document.title,
+                            textAlign: TextAlign.center,
+                            style: AppTextStyles.heading.copyWith(color: text),
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Center(
+                          child: Text(
+                            'Last updated: ${document.lastUpdated}',
+                            textAlign: TextAlign.center,
+                            style: bodyStyle,
+                          ),
+                        ),
+                        const SizedBox(height: 18),
                         for (final paragraph in document.introduction) ...[
                           Text(paragraph, style: bodyStyle),
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 12),
                         ],
                         for (final section in document.sections) ...[
                           Text(section.heading, style: headingStyle),
@@ -67,9 +87,8 @@ class LegalDocumentPage extends StatelessWidget {
                             if (group.label != null) ...[
                               Text(
                                 group.label!,
-                                style: bodyStyle?.copyWith(
-                                  color: AppColors.ink,
-                                  fontWeight: FontWeight.w600,
+                                style: bodyStyle.copyWith(
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -97,7 +116,7 @@ class LegalDocumentPage extends StatelessWidget {
                             Text(paragraph, style: bodyStyle),
                             const SizedBox(height: 10),
                           ],
-                          const SizedBox(height: 14),
+                          const SizedBox(height: 12),
                         ],
                       ],
                     ),

@@ -7,12 +7,11 @@ import 'package:insol8_mobile/pages/auth/signup/signup_step_widgets.dart';
 import 'package:insol8_mobile/pages/legal/legal_document_page.dart';
 import 'package:insol8_mobile/routes/app_routes.dart';
 import 'package:insol8_mobile/services/auth_repository.dart';
-import 'package:insol8_mobile/theme/app_colors.dart';
 import 'package:insol8_mobile/theme/app_spacing.dart';
 import 'package:insol8_mobile/utils/password_rules.dart';
 import 'package:insol8_mobile/utils/phone_number.dart';
 import 'package:insol8_mobile/utils/profile_rules.dart';
-import 'package:insol8_mobile/widgets/auth/brand_mark.dart';
+import 'package:insol8_mobile/widgets/auth/auth_header.dart';
 import 'package:insol8_mobile/widgets/auth/primary_button.dart';
 import 'package:insol8_mobile/widgets/auth/signup_progress.dart';
 
@@ -295,12 +294,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final isCompact = constraints.maxHeight < 810;
-            final logoTitleGap = isCompact ? 40.0 : 54.0;
-            final titleSubtitleGap = isCompact ? 20.0 : 30.0;
-            final subtitleProgressGap = isCompact ? 20.0 : 30.0;
-            final progressFormGap = isCompact ? 32.0 : 58.0;
-
             return ScrollConfiguration(
               behavior: ScrollConfiguration.of(context)
                   .copyWith(scrollbars: false),
@@ -311,10 +304,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.pageHorizontal,
-                      AppSpacing.pageVertical,
-                      AppSpacing.pageHorizontal,
-                      AppSpacing.pageVertical,
+                      AppSpacing.authHorizontal,
+                      0,
+                      AppSpacing.authHorizontal,
+                      14,
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -322,68 +315,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
                         Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            SizedBox(
-                              height: 52,
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Transform.translate(
-                                  offset: const Offset(-8, 0),
-                                  child: IconButton(
-                                    onPressed: () {
-                                      if (_step > (_isVerified ? 3 : 0)) {
-                                        setState(() {
-                                          _step--;
-                                          _errorMessage = null;
-                                        });
-                                      } else {
-                                        Navigator.of(context).maybePop();
-                                      }
-                                    },
-                                    padding: EdgeInsets.zero,
-                                    constraints: const BoxConstraints.tightFor(
-                                      width: 42,
-                                      height: 42,
-                                    ),
-                                    icon: const Icon(
-                                      Icons.arrow_back_ios_new,
-                                      size: 20,
-                                    ),
-                                    color: AppColors.ink,
-                                    disabledColor: Colors.transparent,
-                                    tooltip: 'Back',
-                                  ),
-                                ),
-                              ),
+                            AuthHeader(
+                              title: 'Create your Account',
+                              subtitle:
+                                  'Set up your account to start managing your InSOL8 system.',
+                              onBack: () {
+                                if (_step > (_isVerified ? 3 : 0)) {
+                                  setState(() {
+                                    _step--;
+                                    _errorMessage = null;
+                                  });
+                                } else {
+                                  Navigator.of(context).maybePop();
+                                }
+                              },
                             ),
-                            const SizedBox(height: 2),
-                            const BrandMark(size: 69),
-                            SizedBox(height: logoTitleGap),
-                            Text(
-                              'Create your Account',
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.headlineSmall,
+                            const SizedBox(height: 30),
+                            SignupProgress(
+                              activeStep: isVerification
+                                  ? 1
+                                  : (_step < 2 ? _step : _step - 1),
                             ),
-                            SizedBox(height: titleSubtitleGap),
-                            Text(
-                              'Set up your account to start managing\nyour inSOL8 system.',
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(fontSize: 13, height: 1.25),
-                            ),
-                            SizedBox(height: subtitleProgressGap),
-                            Center(
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 290,
-                                ),
-                                child: SignupProgress(
-                                  activeStep: isVerification
-                                      ? 1
-                                      : (_step < 2 ? _step : _step - 1),
-                                ),
-                              ),
-                            ),
-                            SizedBox(height: progressFormGap),
+                            const SizedBox(height: 46),
                           ],
                         ),
                         Form(
@@ -400,7 +353,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               const SizedBox(height: 8),
                               SignUpMessageBanner(message: _errorMessage!),
                             ],
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 24),
                             PrimaryButton(
                               label: _buttonLabel,
                               onPressed: isVerification
@@ -411,9 +364,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               isLoading: _isSubmitting || _isVerifying,
                               enabled: _hasCurrentStepInput,
                             ),
-                            const SizedBox(height: 12),
+                            const SizedBox(height: 17),
                             Padding(
-                              padding: const EdgeInsets.only(bottom: 10),
+                              padding: EdgeInsets.zero,
                               child: SignUpSignInPrompt(
                                 onTap: _showSignInNotice,
                               ),

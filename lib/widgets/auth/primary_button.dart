@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
 import 'package:insol8_mobile/theme/app_colors.dart';
+import 'package:insol8_mobile/theme/app_spacing.dart';
+import 'package:insol8_mobile/theme/app_text_styles.dart';
 
+/// The main orange button: Sora 16 bold, 50 tall, 16 radius, and the muted
+/// beige fill while it can't be pressed.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
@@ -9,6 +13,7 @@ class PrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.isLoading = false,
     this.enabled = true,
+    this.textStyle,
   });
 
   final String label;
@@ -16,12 +21,15 @@ class PrimaryButton extends StatelessWidget {
   final bool isLoading;
   final bool enabled;
 
+  /// Overrides the Sora 16 label, e.g. Work Sans 14 on Log In.
+  final TextStyle? textStyle;
+
   @override
   Widget build(BuildContext context) {
     final canPress = enabled && !isLoading && onPressed != null;
     return SizedBox(
       width: double.infinity,
-      height: 52,
+      height: AppSpacing.buttonHeight,
       child: FilledButton(
         onPressed: canPress ? onPressed : null,
         style: FilledButton.styleFrom(
@@ -29,10 +37,11 @@ class PrimaryButton extends StatelessWidget {
           disabledBackgroundColor: AppColors.disabled,
           foregroundColor: Colors.white,
           disabledForegroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 24),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppSpacing.radius),
           ),
-          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+          textStyle: textStyle ?? AppTextStyles.button,
         ),
         child: isLoading
             ? const SizedBox.square(

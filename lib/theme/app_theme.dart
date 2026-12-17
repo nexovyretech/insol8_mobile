@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:insol8_mobile/theme/app_colors.dart';
 import 'package:insol8_mobile/theme/app_spacing.dart';
+import 'package:insol8_mobile/theme/app_text_styles.dart';
 
 abstract final class AppTheme {
   static ThemeData get light {
@@ -26,6 +27,8 @@ abstract final class AppTheme {
         fontWeight: FontWeight.w400,
       ),
       labelLarge: GoogleFonts.sora(fontSize: 15, fontWeight: FontWeight.w700),
+      // TextField input text.
+      bodyLarge: AppTextStyles.body,
     );
 
     return ThemeData(
@@ -67,10 +70,11 @@ abstract final class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.field,
-        hintStyle: GoogleFonts.sora(color: AppColors.fieldHint, fontSize: 14),
+        hintStyle: AppTextStyles.body.copyWith(color: AppColors.fieldHint),
+        // 20 + 15.2 line + 20 keeps fields at the Figma height of 56.
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 18,
-          vertical: 17,
+          horizontal: 23,
+          vertical: 20,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),

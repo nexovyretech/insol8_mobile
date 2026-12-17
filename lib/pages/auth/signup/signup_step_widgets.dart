@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:insol8_mobile/constants/legal_documents.dart';
 import 'package:insol8_mobile/models/legal_document.dart';
+import 'package:insol8_mobile/pages/auth/login_widgets.dart';
 import 'package:insol8_mobile/pages/auth/signup/signup_shared_widgets.dart';
 import 'package:insol8_mobile/theme/app_colors.dart';
+import 'package:insol8_mobile/theme/app_text_styles.dart';
 import 'package:insol8_mobile/widgets/auth/auth_password_field.dart';
 import 'package:insol8_mobile/widgets/auth/auth_text_field.dart';
 import 'package:insol8_mobile/widgets/auth/phone_number_field.dart';
@@ -34,7 +36,7 @@ class SignUpNameStep extends StatelessWidget {
           title: 'What’s your name?',
           description: 'Add your name so we can identify who you are.',
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 31),
         AuthTextField(
           controller: firstNameController,
           hintText: 'Enter your first name',
@@ -42,7 +44,7 @@ class SignUpNameStep extends StatelessWidget {
           textInputAction: TextInputAction.next,
           validator: validateFirstName,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 9),
         AuthTextField(
           controller: lastNameController,
           hintText: 'Enter your last name',
@@ -84,7 +86,7 @@ class SignUpContactStep extends StatelessWidget {
               ? 'Share your email where we can reach you.'
               : 'Share your mobile number where we can reach you.',
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 31),
         if (isEmail)
           AuthTextField(
             key: const ValueKey('signup-email-contact'),
@@ -101,11 +103,11 @@ class SignUpContactStep extends StatelessWidget {
             validator: validateMobile,
             blockSmartNetwork: true,
           ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 25),
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text('Or you can ', style: Theme.of(context).textTheme.bodyMedium),
+            Text('Or you can ', style: AppTextStyles.body),
             TextButton(
               onPressed: onToggleMethod,
               style: TextButton.styleFrom(
@@ -113,7 +115,7 @@ class SignUpContactStep extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 foregroundColor: AppColors.primary,
-                textStyle: Theme.of(context).textTheme.bodyMedium,
+                textStyle: AppTextStyles.body,
               ),
               child: Text(
                 isEmail ? 'sign up with mobile number' : 'sign up with email',
@@ -158,7 +160,7 @@ class SignUpPasswordStep extends StatelessWidget {
           description:
               'Choose a password that meets all the requirements below.',
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 31),
         AuthPasswordField(
           controller: passwordController,
           hintText: 'Enter your password',
@@ -167,7 +169,7 @@ class SignUpPasswordStep extends StatelessWidget {
           textInputAction: TextInputAction.next,
           validator: validatePassword,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 14),
         AuthPasswordField(
           controller: confirmPasswordController,
           hintText: 'Confirm your password',
@@ -203,8 +205,9 @@ class SignUpUsernameStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final legalLinkStyle = Theme.of(context).textTheme.bodyMedium
-        ?.copyWith(color: AppColors.primary, fontSize: 12, height: 1.2);
+    final legalLinkStyle = AppTextStyles.caption.copyWith(
+      color: AppColors.primary,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -214,73 +217,40 @@ class SignUpUsernameStep extends StatelessWidget {
           description:
               'Choose a username. You can update it\nwhenever you like',
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 31),
         AuthTextField(
           controller: usernameController,
           hintText: 'Enter a username',
           textInputAction: TextInputAction.done,
           validator: validateUsername,
         ),
-        const SizedBox(height: 52),
+        const SizedBox(height: 96),
         Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(
-              width: 22,
-              height: 22,
-              child: Checkbox(
-                value: acceptedTerms,
-                onChanged: (value) => onTermsChanged(value ?? false),
-                activeColor: AppColors.primary,
-                side: const BorderSide(color: AppColors.fieldHint),
-                visualDensity: VisualDensity.compact,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
+            AuthCheckbox(
+              value: acceptedTerms,
+              semanticLabel: 'I agree with the Terms and Conditions',
+              onChanged: onTermsChanged,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 8),
             Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: Text.rich(
-                  TextSpan(
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(fontSize: 12, height: 1.2),
-                    children: [
-                      const TextSpan(text: 'I agree with the '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: Semantics(
-                          link: true,
-                          child: InkWell(
-                            onTap: () =>
-                                onOpenLegalDocument(LegalDocuments.terms),
-                            child: Text(
-                              'Terms and Conditions',
-                              style: legalLinkStyle,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const TextSpan(text: ' and '),
-                      WidgetSpan(
-                        alignment: PlaceholderAlignment.middle,
-                        child: Semantics(
-                          link: true,
-                          child: InkWell(
-                            onTap: () =>
-                                onOpenLegalDocument(LegalDocuments.privacy),
-                            child: Text(
-                              'Privacy Policy',
-                              style: legalLinkStyle,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  maxLines: 1,
-                  softWrap: false,
+              child: Text.rich(
+                TextSpan(
+                  style: AppTextStyles.caption.copyWith(color: Colors.black),
+                  children: [
+                    const TextSpan(text: 'I agree with the '),
+                    _legalLink(
+                      'Terms and Conditions',
+                      legalLinkStyle,
+                      () => onOpenLegalDocument(LegalDocuments.terms),
+                    ),
+                    const TextSpan(text: ' and '),
+                    _legalLink(
+                      'Privacy Policy',
+                      legalLinkStyle,
+                      () => onOpenLegalDocument(LegalDocuments.privacy),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -289,6 +259,22 @@ class SignUpUsernameStep extends StatelessWidget {
       ],
     );
   }
+
+  static WidgetSpan _legalLink(
+    String label,
+    TextStyle style,
+    VoidCallback onTap,
+  ) => WidgetSpan(
+    alignment: PlaceholderAlignment.baseline,
+    baseline: TextBaseline.alphabetic,
+    child: Semantics(
+      link: true,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Text(label, style: style),
+      ),
+    ),
+  );
 }
 
 class SignUpVerificationStep extends StatelessWidget {
@@ -322,14 +308,19 @@ class SignUpVerificationStep extends StatelessWidget {
           title: 'Verify your ${isEmail ? 'email' : 'mobile'}',
           description: description,
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 31),
         VerificationCodeInput(
           controllers: codeControllers,
           focusNodes: codeFocusNodes,
           onChanged: onCodeChanged,
         ),
-        const SizedBox(height: 18),
-        ResendCodeLink(onResend: onResendCode),
+        const SizedBox(height: 25),
+        ResendCodeLink(
+          actionLabel: 'Resend it',
+          alignment: WrapAlignment.start,
+          style: AppTextStyles.body,
+          onResend: onResendCode,
+        ),
       ],
     );
   }

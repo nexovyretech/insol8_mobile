@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:insol8_mobile/theme/app_colors.dart';
+import 'package:insol8_mobile/theme/app_text_styles.dart';
 import 'package:insol8_mobile/utils/phone_number.dart';
 import 'package:insol8_mobile/widgets/error_banner.dart';
 
@@ -36,9 +38,6 @@ class PhoneNumberField extends StatefulWidget {
 }
 
 class _PhoneNumberFieldState extends State<PhoneNumberField> {
-  /// Where the flag starts inside the prefix.
-  static const _flagInset = 14.0;
-
   static const _maxDigits = 10;
   static const _groupLengths = [3, 3, 4];
 
@@ -105,31 +104,35 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
     final row = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Flag with the country code under it, then the dropdown caret,
+        // as in Figma.
         SizedBox(
-          width: 76,
+          width: 61,
           height: 56,
-          child: Padding(
-            padding: const EdgeInsets.only(left: _flagInset),
-            // Shrinks rather than overflows with a large system font.
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('🇵🇭', style: TextStyle(fontSize: 17)),
-                  const SizedBox(width: 4),
-                  Text(
-                    '+63',
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(fontSize: 12, fontWeight: FontWeight.w500),
-                  ),
-                ],
-              ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('🇵🇭', style: TextStyle(fontSize: 24, height: 1.1)),
+                    Text('+63', style: AppTextStyles.body),
+                  ],
+                ),
+                const SizedBox(width: 3),
+                const Icon(
+                  Icons.arrow_drop_down,
+                  size: 24,
+                  color: AppColors.ink,
+                ),
+              ],
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 5),
         Expanded(
           child: TextFormField(
             controller: widget.controller,
