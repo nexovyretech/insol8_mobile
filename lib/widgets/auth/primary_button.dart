@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:insol8_mobile/theme/app_colors.dart';
 import 'package:insol8_mobile/theme/app_spacing.dart';
 import 'package:insol8_mobile/theme/app_text_styles.dart';
+import 'package:insol8_mobile/widgets/auth/auth_motion.dart';
 
 /// The main orange button: Sora 16 bold, 50 tall, 16 radius, and the muted
 /// beige fill while it can't be pressed.
@@ -27,31 +28,37 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final canPress = enabled && !isLoading && onPressed != null;
-    return SizedBox(
-      width: double.infinity,
-      height: AppSpacing.buttonHeight,
-      child: FilledButton(
-        onPressed: canPress ? onPressed : null,
-        style: FilledButton.styleFrom(
-          backgroundColor: AppColors.primary,
-          disabledBackgroundColor: AppColors.disabled,
-          foregroundColor: Colors.white,
-          disabledForegroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radius),
+    return PressScale(
+      enabled: canPress,
+      child: SizedBox(
+        width: double.infinity,
+        height: AppSpacing.buttonHeight,
+        child: FilledButton(
+          onPressed: canPress ? onPressed : null,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            disabledBackgroundColor: AppColors.disabled,
+            foregroundColor: Colors.white,
+            disabledForegroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppSpacing.radius),
+            ),
+            textStyle: textStyle ?? AppTextStyles.button,
           ),
-          textStyle: textStyle ?? AppTextStyles.button,
+          child: AnimatedSwitcher(
+            duration: AuthMotion.of(context, AuthMotion.quick),
+            child: isLoading
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      color: Colors.white,
+                    ),
+                  )
+                : Text(label, key: ValueKey(label)),
+          ),
         ),
-        child: isLoading
-            ? const SizedBox.square(
-                dimension: 20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: Colors.white,
-                ),
-              )
-            : Text(label),
       ),
     );
   }

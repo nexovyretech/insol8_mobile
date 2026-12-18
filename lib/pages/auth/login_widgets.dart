@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:insol8_mobile/theme/app_colors.dart';
 import 'package:insol8_mobile/theme/app_spacing.dart';
 import 'package:insol8_mobile/theme/app_text_styles.dart';
+import 'package:insol8_mobile/widgets/auth/auth_motion.dart';
 
 /// Field label above a login field, inset 7 from the field edge.
 class LoginFieldLabel extends StatelessWidget {
@@ -56,40 +57,42 @@ class GoogleSignInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: AppSpacing.buttonHeight,
-      child: FilledButton(
-        onPressed: onPressed,
-        style: FilledButton.styleFrom(
-          backgroundColor: AppColors.googleButton,
-          foregroundColor: AppColors.background,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppSpacing.radius),
-          ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            SvgPicture.asset(
-              'assets/icons/google_g.svg',
-              width: 18,
-              height: 18,
-              semanticsLabel: 'Google',
+    return PressScale(
+      child: SizedBox(
+        width: double.infinity,
+        height: AppSpacing.buttonHeight,
+        child: FilledButton(
+          onPressed: onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.googleButton,
+            foregroundColor: AppColors.background,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppSpacing.radius),
             ),
-            const SizedBox(width: 10),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  'Continue with Google',
-                  style: AppTextStyles.action.copyWith(
-                    color: AppColors.background,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SvgPicture.asset(
+                'assets/icons/google_g.svg',
+                width: 18,
+                height: 18,
+                semanticsLabel: 'Google',
+              ),
+              const SizedBox(width: 10),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'Continue with Google',
+                    style: AppTextStyles.action.copyWith(
+                      color: AppColors.background,
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -111,22 +114,35 @@ class AuthCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final duration = AuthMotion.of(context, AuthMotion.quick);
     return Semantics(
       checked: value,
       label: semanticLabel,
       child: InkResponse(
         onTap: () => onChanged(!value),
         radius: 16,
-        // Figma draws both states filled with a white tick: grey-brown when
-        // off, orange when on.
-        child: Container(
+        child: AnimatedContainer(
+          duration: duration,
+          curve: Curves.easeOut,
           width: 15,
           height: 15,
           decoration: BoxDecoration(
-            color: value ? AppColors.primary : AppColors.checkbox,
+            color: value
+                ? AppColors.primary
+                : AppColors.primary.withValues(alpha: 0),
             borderRadius: BorderRadius.circular(3),
+            border: Border.all(
+              color: value ? AppColors.primary : AppColors.checkbox,
+              width: 1.2,
+            ),
           ),
-          child: const Icon(Icons.check, size: 12, color: Colors.white),
+          // The tick is only there while the box is on.
+          child: AnimatedScale(
+            scale: value ? 1 : 0,
+            duration: duration,
+            curve: value ? Curves.easeOutBack : Curves.easeIn,
+            child: const Icon(Icons.check, size: 11, color: Colors.white),
+          ),
         ),
       ),
     );

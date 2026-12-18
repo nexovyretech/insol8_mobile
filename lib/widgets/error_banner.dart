@@ -64,6 +64,7 @@ class FieldWithErrorBanner extends StatefulWidget {
 
 class _FieldWithErrorBannerState extends State<FieldWithErrorBanner> {
   String? _error;
+  bool _checked = false;
 
   @override
   void initState() {
@@ -87,7 +88,13 @@ class _FieldWithErrorBannerState extends State<FieldWithErrorBanner> {
   }
 
   void _onChanged() {
-    if (mounted && _error != null) _setError(null);
+    if (!mounted || _error == null) return;
+    // A form that checks while typing validates again in this same frame; its
+    // result stands. Clearing first would make the banner blink on every key.
+    _checked = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_checked && _error != null) _setError(null);
+    });
   }
 
   void _setError(String? error) {
@@ -96,6 +103,7 @@ class _FieldWithErrorBannerState extends State<FieldWithErrorBanner> {
   }
 
   String? _validate(String? value) {
+    _checked = true;
     final error = widget.validator?.call(value);
     if (error != _error) {
       // Validation runs during a build; show the result on the next frame.

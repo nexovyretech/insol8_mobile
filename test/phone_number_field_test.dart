@@ -41,6 +41,8 @@ void main() {
     // A Globe number clears it and passes.
     await tester.enterText(find.byType(TextFormField), '9171234567');
     await tester.pump();
+    // The earlier submit's message clears on the following frame.
+    await tester.pump();
     expect(_banner(smartNetworkUnsupportedMessage), findsNothing);
     expect(formKey.currentState!.validate(), isTrue);
 

@@ -43,6 +43,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
 
   /// The last error [validator] returned, shown under the row.
   String? _formError;
+  bool _checked = false;
 
   @override
   void initState() {
@@ -69,9 +70,14 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
   /// again) and updates the live Smart/TNT notice.
   void _onChanged() {
     if (!mounted) return;
-    if (_formError != null || widget.blockSmartNetwork) {
-      setState(() => _formError = null);
-    }
+    if (widget.blockSmartNetwork) setState(() {});
+    if (_formError == null) return;
+    // A form that checks while typing validates again in this same frame; its
+    // result stands. Clearing first would make the banner blink on every key.
+    _checked = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_checked) setState(() => _formError = null);
+    });
   }
 
   bool _isSmart(String? value) {
@@ -82,6 +88,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
   }
 
   String? _validate(String? value) {
+    _checked = true;
     final error = widget.blockSmartNetwork && _isSmart(value)
         ? smartNetworkUnsupportedMessage
         : widget.validator(value);
@@ -118,7 +125,10 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('🇵🇭', style: TextStyle(fontSize: 24, height: 1.1)),
+                    const Text(
+                      '🇵🇭',
+                      style: TextStyle(fontSize: 24, height: 1.1),
+                    ),
                     Text('+63', style: AppTextStyles.body),
                   ],
                 ),

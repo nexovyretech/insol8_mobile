@@ -12,6 +12,7 @@ import 'package:insol8_mobile/utils/password_rules.dart';
 import 'package:insol8_mobile/utils/phone_number.dart';
 import 'package:insol8_mobile/utils/profile_rules.dart';
 import 'package:insol8_mobile/widgets/auth/auth_header.dart';
+import 'package:insol8_mobile/widgets/auth/auth_motion.dart';
 import 'package:insol8_mobile/widgets/auth/primary_button.dart';
 import 'package:insol8_mobile/widgets/auth/signup_progress.dart';
 
@@ -356,7 +357,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   AutovalidateMode.onUserInteraction,
                               child: SizedBox(
                                 width: double.infinity,
-                                child: _buildStepContent(context),
+                                child: StepTransition(
+                                  step: _step,
+                                  variant: _step == 1 ? _isEmail : null,
+                                  child: _buildStepContent(context),
+                                ),
                               ),
                             ),
                           ],
@@ -563,6 +568,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void _openLegalDocument(LegalDocument document) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
+        settings: const RouteSettings(name: AppRoutes.authLegal),
         builder: (_) => LegalDocumentPage(document: document),
       ),
     );

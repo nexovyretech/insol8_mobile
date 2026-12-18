@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'package:insol8_mobile/routes/app_routes.dart';
 import 'package:insol8_mobile/theme/app_colors.dart';
 import 'package:insol8_mobile/theme/app_spacing.dart';
 import 'package:insol8_mobile/theme/app_text_styles.dart';
+import 'package:insol8_mobile/widgets/auth/auth_motion.dart';
 
 abstract final class AppTheme {
   static ThemeData get light {
@@ -59,12 +61,12 @@ abstract final class AppTheme {
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
-          TargetPlatform.android: _InstantPageTransitionsBuilder(),
-          TargetPlatform.iOS: _InstantPageTransitionsBuilder(),
-          TargetPlatform.macOS: _InstantPageTransitionsBuilder(),
-          TargetPlatform.windows: _InstantPageTransitionsBuilder(),
-          TargetPlatform.linux: _InstantPageTransitionsBuilder(),
-          TargetPlatform.fuchsia: _InstantPageTransitionsBuilder(),
+          TargetPlatform.android: _AppPageTransitionsBuilder(),
+          TargetPlatform.iOS: _AppPageTransitionsBuilder(),
+          TargetPlatform.macOS: _AppPageTransitionsBuilder(),
+          TargetPlatform.windows: _AppPageTransitionsBuilder(),
+          TargetPlatform.linux: _AppPageTransitionsBuilder(),
+          TargetPlatform.fuchsia: _AppPageTransitionsBuilder(),
         },
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -101,8 +103,9 @@ abstract final class AppTheme {
   }
 }
 
-class _InstantPageTransitionsBuilder extends PageTransitionsBuilder {
-  const _InstantPageTransitionsBuilder();
+/// Animates the auth pages; every other page appears instantly.
+class _AppPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _AppPageTransitionsBuilder();
 
   @override
   Widget buildTransitions<T>(
@@ -111,5 +114,11 @@ class _InstantPageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) => child;
+  ) => AppRoutes.animated.contains(route.settings.name)
+      ? AuthPageTransition(
+          animation: animation,
+          secondaryAnimation: secondaryAnimation,
+          child: child,
+        )
+      : child;
 }

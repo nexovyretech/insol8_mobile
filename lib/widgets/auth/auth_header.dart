@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:insol8_mobile/theme/app_colors.dart';
 import 'package:insol8_mobile/theme/app_text_styles.dart';
+import 'package:insol8_mobile/widgets/auth/auth_motion.dart';
 import 'package:insol8_mobile/widgets/auth/brand_mark.dart';
 
 /// Back arrow, logo, title and subtitle shared by Log In, Sign up and
@@ -14,6 +15,8 @@ class AuthHeader extends StatelessWidget {
     required this.subtitle,
     this.onBack,
     this.compact = false,
+    this.step = 0,
+    this.variant,
   });
 
   final String title;
@@ -24,6 +27,10 @@ class AuthHeader extends StatelessWidget {
 
   /// Tighter gaps, for tall content on a short phone.
   final bool compact;
+
+  /// Which step the title describes; see [StepTransition].
+  final int step;
+  final Object? variant;
 
   @override
   Widget build(BuildContext context) {
@@ -49,16 +56,29 @@ class AuthHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 3),
-        const BrandMark(size: 69),
+        // Stays in place while one auth page replaces another.
+        const Hero(tag: 'auth-logo', child: BrandMark(size: 69)),
         SizedBox(height: compact ? 26 : 49),
-        Text(title, textAlign: TextAlign.center, style: AppTextStyles.title),
-        SizedBox(height: compact ? 14 : 29),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 7),
-          child: Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.subtitle,
+        StepTransition(
+          step: step,
+          variant: variant,
+          child: Column(
+            children: [
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: AppTextStyles.title,
+              ),
+              SizedBox(height: compact ? 14 : 29),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 7),
+                child: Text(
+                  subtitle,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.subtitle,
+                ),
+              ),
+            ],
           ),
         ),
       ],

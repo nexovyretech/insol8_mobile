@@ -109,6 +109,7 @@ class _ManagerAuthPageState extends State<ManagerAuthPage> {
   void _openLegalDocument(LegalDocument document) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
+        settings: const RouteSettings(name: AppRoutes.authLegal),
         builder: (_) => LegalDocumentPage(document: document),
       ),
     );
