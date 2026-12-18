@@ -6,6 +6,7 @@ import 'package:insol8_mobile/routes/app_routes.dart';
 import 'package:insol8_mobile/services/auth_repository.dart';
 import 'package:insol8_mobile/theme/app_theme.dart';
 import 'package:insol8_mobile/widgets/auth/auth_motion.dart';
+import 'package:insol8_mobile/widgets/auth/liquid_logo.dart';
 import 'package:insol8_mobile/widgets/error_banner.dart';
 
 Widget _app(Widget home, {bool reduceMotion = false}) => MaterialApp(
@@ -155,5 +156,43 @@ void main() {
       findsNothing,
     );
     expect(opacity('settings'), 1);
+  });
+
+  testWidgets('the landing logo plays again on the way back', (tester) async {
+    final navigator = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        navigatorKey: navigator,
+        initialRoute: AppRoutes.getStarted,
+        routes: {
+          AppRoutes.getStarted: (_) => const Scaffold(body: LiquidLogo()),
+          AppRoutes.login: (_) => const Scaffold(body: Text('login')),
+        },
+      ),
+    );
+    await tester.pump();
+    expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('inSOL8'), findsOneWidget);
+
+    navigator.currentState!.pushNamed(AppRoutes.login);
+    await tester.pumpAndSettle();
+    navigator.currentState!.pop();
+    await tester.pump();
+    // Longer than the page change, so only the logo can still be moving.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('login'), findsNothing);
+    expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('the landing logo is still when animations are off', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(const LiquidLogo(), reduceMotion: true));
+    await tester.pump();
+    expect(tester.hasRunningAnimations, isFalse);
   });
 }

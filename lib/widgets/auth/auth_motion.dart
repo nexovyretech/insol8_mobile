@@ -176,15 +176,9 @@ class _StepTransitionState extends State<StepTransition>
 /// Fades and lifts [child] into place once, when the page first opens.
 /// [order] staggers several of them.
 class EntranceFade extends StatelessWidget {
-  const EntranceFade({
-    super.key,
-    this.order = 0,
-    this.fromScale = 1,
-    required this.child,
-  });
+  const EntranceFade({super.key, this.order = 0, required this.child});
 
   final int order;
-  final double fromScale;
   final Widget child;
 
   @override
@@ -198,10 +192,7 @@ class EntranceFade extends StatelessWidget {
         opacity: t,
         child: Transform.translate(
           offset: Offset(0, 18 * (1 - t)),
-          child: Transform.scale(
-            scale: fromScale + (1 - fromScale) * t,
-            child: child,
-          ),
+          child: child,
         ),
       ),
       child: child,
