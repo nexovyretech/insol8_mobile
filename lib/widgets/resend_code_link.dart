@@ -17,11 +17,21 @@ class ResendCodeLink extends StatefulWidget {
     super.key,
     required this.onResend,
     this.prefix = 'Didn’t get the code? ',
+    this.actionLabel = 'Resend code',
+    this.alignment = WrapAlignment.center,
+    this.style,
     this.cooldown = const Duration(seconds: 60),
   });
 
   final Future<bool> Function() onResend;
   final String prefix;
+
+  /// The orange link text, e.g. "Resend it" on the auth screens.
+  final String actionLabel;
+  final WrapAlignment alignment;
+
+  /// Base text style; defaults to the theme's 12pt body text.
+  final TextStyle? style;
   final Duration cooldown;
 
   @override
@@ -67,13 +77,14 @@ class _ResendCodeLinkState extends State<ResendCodeLink> {
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.bodyMedium
-        ?.copyWith(fontSize: 12);
+    final style =
+        widget.style ??
+        Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12);
     final waiting = _secondsLeft > 0;
     final time =
         '${_secondsLeft ~/ 60}:${(_secondsLeft % 60).toString().padLeft(2, '0')}';
     return Wrap(
-      alignment: WrapAlignment.center,
+      alignment: widget.alignment,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         Text(widget.prefix, style: style),
@@ -95,7 +106,7 @@ class _ResendCodeLinkState extends State<ResendCodeLink> {
               foregroundColor: AppColors.primary,
               textStyle: style,
             ),
-            child: Text(_sending ? 'Sending…' : 'Resend code'),
+            child: Text(_sending ? 'Sending…' : widget.actionLabel),
           ),
       ],
     );

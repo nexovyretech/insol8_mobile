@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:insol8_mobile/theme/app_colors.dart';
+import 'package:insol8_mobile/theme/app_text_styles.dart';
 import 'package:insol8_mobile/widgets/error_banner.dart';
 
 class SignUpStepHeading extends StatelessWidget {
@@ -18,9 +19,9 @@ class SignUpStepHeading extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 20),
-        Text(description, style: Theme.of(context).textTheme.bodyMedium),
+        Text(title, style: AppTextStyles.title),
+        const SizedBox(height: 17),
+        Text(description, style: AppTextStyles.body),
       ],
     );
   }
@@ -37,9 +38,9 @@ class SignUpSignInPrompt extends StatelessWidget {
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        const Text(
+        Text(
           'Already have an account? ',
-          style: TextStyle(fontSize: 12, color: AppColors.ink),
+          style: AppTextStyles.body.copyWith(color: const Color(0xFF171310)),
         ),
         TextButton(
           onPressed: onTap,
@@ -48,7 +49,7 @@ class SignUpSignInPrompt extends StatelessWidget {
             padding: EdgeInsets.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             foregroundColor: AppColors.primary,
-            textStyle: const TextStyle(fontSize: 12),
+            textStyle: AppTextStyles.body,
           ),
           child: const Text('Sign in'),
         ),

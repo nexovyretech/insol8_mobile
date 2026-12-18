@@ -7,7 +7,8 @@ import 'package:insol8_mobile/theme/app_colors.dart';
 import 'package:insol8_mobile/theme/app_spacing.dart';
 import 'package:insol8_mobile/widgets/auth/auth_password_field.dart';
 import 'package:insol8_mobile/widgets/auth/auth_text_field.dart';
-import 'package:insol8_mobile/widgets/auth/brand_mark.dart';
+import 'package:insol8_mobile/theme/app_text_styles.dart';
+import 'package:insol8_mobile/widgets/auth/auth_header.dart';
 import 'package:insol8_mobile/widgets/auth/primary_button.dart';
 
 class LoginPage extends StatefulWidget {
@@ -135,55 +136,28 @@ class _LoginPageState extends State<LoginPage> {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.pageHorizontal,
-                  AppSpacing.pageVertical,
-                  AppSpacing.pageHorizontal,
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.authHorizontal(context),
+                  0,
+                  AppSpacing.authHorizontal(context),
                   AppSpacing.pageVertical,
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    IconButton(
-                      onPressed: () => Navigator.of(context).maybePop(),
-                      padding: EdgeInsets.zero,
-                      alignment: Alignment.centerLeft,
-                      constraints: const BoxConstraints.tightFor(
-                        width: 40,
-                        height: 40,
-                      ),
-                      icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-                      color: AppColors.ink,
-                      tooltip: 'Back',
+                    const AuthHeader(
+                      title: 'Welcome Back!',
+                      subtitle:
+                          'Sign in to continue managing your InSOL8 system.',
                     ),
-                    const SizedBox(height: 12),
-                    const Center(child: BrandMark(size: 60)),
-                    const SizedBox(height: 36),
-                    Center(
-                      child: Text(
-                        'Welcome Back!',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                    ),
-                    const SizedBox(height: 18),
-                    Center(
-                      child: Text(
-                        'Sign in to continue managing your inSOL8\nsystem.',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodyMedium,
-                      ),
-                    ),
-                    const SizedBox(height: 46),
+                    const SizedBox(height: 57),
                     Form(
                       key: _formKey,
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          const LoginFieldLabel(
-                            'Username, Email or Mobile Number',
-                          ),
-                          const SizedBox(height: 8),
+                          const LoginFieldLabel('Email or Mobile Number'),
+                          const SizedBox(height: 9),
                           AuthTextField(
                             controller: _identifierController,
                             hintText: 'Enter your username, email or mobile',
@@ -194,9 +168,9 @@ class _LoginPageState extends State<LoginPage> {
                                 ? 'Enter your username, email, or mobile number.'
                                 : null,
                           ),
-                          const SizedBox(height: 18),
+                          const SizedBox(height: 21),
                           const LoginFieldLabel('Password'),
-                          const SizedBox(height: 8),
+                          const SizedBox(height: 6),
                           AuthPasswordField(
                             controller: _passwordController,
                             hintText: 'Enter your password',
@@ -211,70 +185,80 @@ class _LoginPageState extends State<LoginPage> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: Checkbox(
+                    const SizedBox(height: 11),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 7),
+                      child: Row(
+                        children: [
+                          AuthCheckbox(
                             value: _rememberMe,
+                            semanticLabel: 'Remember me',
                             onChanged: (value) =>
-                                setState(() => _rememberMe = value ?? false),
-                            activeColor: AppColors.primary,
-                            side: const BorderSide(color: AppColors.fieldHint),
-                            visualDensity: VisualDensity.compact,
-                            materialTapTargetSize:
-                                MaterialTapTargetSize.shrinkWrap,
+                                setState(() => _rememberMe = value),
                           ),
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          'Remember me',
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(fontSize: 11),
-                        ),
-                        const Spacer(),
-                        TextButton(
-                          onPressed: _requestPasswordReset,
-                          style: TextButton.styleFrom(
-                            foregroundColor: AppColors.primary,
-                            padding: EdgeInsets.zero,
-                            minimumSize: Size.zero,
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            textStyle: const TextStyle(fontSize: 11),
+                          const SizedBox(width: 7),
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () =>
+                                  setState(() => _rememberMe = !_rememberMe),
+                              child: Text(
+                                'Remember me',
+                                style: AppTextStyles.caption.copyWith(
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
                           ),
-                          child: const Text('Forgot Password'),
-                        ),
-                      ],
+                          TextButton(
+                            onPressed: _requestPasswordReset,
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.primary,
+                              padding: EdgeInsets.zero,
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                              textStyle: AppTextStyles.caption,
+                            ),
+                            child: const Text('Forgot Password'),
+                          ),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 31),
                     Row(
                       children: [
-                        TextButton(
-                          onPressed: () =>
-                              Navigator.of(context).pushNamed(AppRoutes.signUp),
-                          style: TextButton.styleFrom(
-                            foregroundColor: AppColors.ink,
-                            padding: EdgeInsets.zero,
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton(
+                              onPressed: () =>
+                                  Navigator.of(context)
+                                      .pushNamed(AppRoutes.signUp),
+                              style: TextButton.styleFrom(
+                                foregroundColor: Colors.black,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 7,
+                                ),
+                                textStyle: AppTextStyles.subtitle,
+                              ),
+                              child: const Text('Create Account'),
+                            ),
                           ),
-                          child: const Text('Create Account'),
                         ),
-                        const Spacer(),
                         SizedBox(
-                          width: 112,
+                          width: 132,
                           child: PrimaryButton(
                             label: 'Sign in',
                             onPressed: _submit,
                             isLoading: _isSubmitting,
                             enabled: canSignIn,
+                            textStyle: AppTextStyles.action,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 32),
                     const LoginOrDivider(),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 33),
                     GoogleSignInButton(onPressed: _signInWithGoogle),
                   ],
                 ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:insol8_mobile/models/manager_auth_args.dart';
 import 'package:insol8_mobile/pages/auth/manager_auth_page.dart';
+import 'package:insol8_mobile/pages/auth/login_widgets.dart';
 import 'package:insol8_mobile/routes/app_routes.dart';
 import 'package:insol8_mobile/theme/app_theme.dart';
 
@@ -81,7 +82,7 @@ void main() {
     expect(tester.widget<FilledButton>(createButton).onPressed, isNull);
 
     await tester.enterText(_field('Enter a username'), 'jhondoe123');
-    await tester.tap(find.byType(Checkbox));
+    await tester.tap(find.byType(AuthCheckbox));
     await tester.pumpAndSettle();
     expect(tester.widget<FilledButton>(createButton).onPressed, isNotNull);
 

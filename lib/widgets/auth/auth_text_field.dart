@@ -12,6 +12,7 @@ class AuthTextField extends StatelessWidget {
     this.obscureText = false,
     this.validator,
     this.textInputAction,
+    this.onErrorChanged,
   });
 
   final TextEditingController controller;
@@ -22,11 +23,15 @@ class AuthTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final TextInputAction? textInputAction;
 
+  /// Reports the validation error instead of showing it under the field.
+  final ValueChanged<String?>? onErrorChanged;
+
   /// Validation errors show in the app's error banner under the field.
   @override
   Widget build(BuildContext context) => FieldWithErrorBanner(
     controller: controller,
     validator: validator,
+    onErrorChanged: onErrorChanged,
     builder: (context, validate) => TextFormField(
       controller: controller,
       keyboardType: keyboardType,

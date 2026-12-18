@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:insol8_mobile/theme/app_colors.dart';
+import 'package:insol8_mobile/theme/app_text_styles.dart';
 import 'package:insol8_mobile/utils/phone_number.dart';
 import 'package:insol8_mobile/widgets/error_banner.dart';
 
@@ -36,14 +38,12 @@ class PhoneNumberField extends StatefulWidget {
 }
 
 class _PhoneNumberFieldState extends State<PhoneNumberField> {
-  /// Where the flag starts inside the prefix.
-  static const _flagInset = 14.0;
-
   static const _maxDigits = 10;
   static const _groupLengths = [3, 3, 4];
 
   /// The last error [validator] returned, shown under the row.
   String? _formError;
+  bool _checked = false;
 
   @override
   void initState() {
@@ -70,9 +70,14 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
   /// again) and updates the live Smart/TNT notice.
   void _onChanged() {
     if (!mounted) return;
-    if (_formError != null || widget.blockSmartNetwork) {
-      setState(() => _formError = null);
-    }
+    if (widget.blockSmartNetwork) setState(() {});
+    if (_formError == null) return;
+    // A form that checks while typing validates again in this same frame; its
+    // result stands. Clearing first would make the banner blink on every key.
+    _checked = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_checked) setState(() => _formError = null);
+    });
   }
 
   bool _isSmart(String? value) {
@@ -83,6 +88,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
   }
 
   String? _validate(String? value) {
+    _checked = true;
     final error = widget.blockSmartNetwork && _isSmart(value)
         ? smartNetworkUnsupportedMessage
         : widget.validator(value);
@@ -105,31 +111,38 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
     final row = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        // Flag with the country code under it, then the dropdown caret,
+        // as in Figma.
         SizedBox(
-          width: 76,
+          width: 61,
           height: 56,
-          child: Padding(
-            padding: const EdgeInsets.only(left: _flagInset),
-            // Shrinks rather than overflows with a large system font.
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('🇵🇭', style: TextStyle(fontSize: 17)),
-                  const SizedBox(width: 4),
-                  Text(
-                    '+63',
-                    style: Theme.of(context).textTheme.bodyMedium
-                        ?.copyWith(fontSize: 12, fontWeight: FontWeight.w500),
-                  ),
-                ],
-              ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      '🇵🇭',
+                      style: TextStyle(fontSize: 24, height: 1.1),
+                    ),
+                    Text('+63', style: AppTextStyles.body),
+                  ],
+                ),
+                const SizedBox(width: 3),
+                const Icon(
+                  Icons.arrow_drop_down,
+                  size: 24,
+                  color: AppColors.ink,
+                ),
+              ],
             ),
           ),
         ),
-        const SizedBox(width: 8),
+        const SizedBox(width: 5),
         Expanded(
           child: TextFormField(
             controller: widget.controller,
@@ -154,11 +167,15 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
         ),
       ],
     );
-    if (shown == null) return row;
+    // The row keeps the same place in the tree with or without an error;
+    // otherwise the field is recreated and the keyboard closes mid-typing.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      children: [row, const SizedBox(height: 8), ErrorBanner(shown)],
+      children: [
+        row,
+        if (shown != null) ...[const SizedBox(height: 8), ErrorBanner(shown)],
+      ],
     );
   }
 }

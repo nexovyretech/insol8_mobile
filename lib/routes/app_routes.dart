@@ -6,6 +6,22 @@ abstract final class AppRoutes {
   static const managerAuth = '/manager-auth';
   static const forgotPassword = '/forgot-password';
   static const onboarding = '/onboarding';
+
+  /// Terms and Privacy opened from an auth screen. Not in the route table:
+  /// the page is pushed directly with its document.
+  static const authLegal = '/auth/legal';
+
+  /// Pages that use the auth page transition; the rest of the app switches
+  /// instantly.
+  static const animated = {
+    getStarted,
+    login,
+    signUp,
+    managerAuth,
+    forgotPassword,
+    authLegal,
+    onboarding,
+  };
   static const home = '/home';
   static const devices = '/devices';
   static const branches = '/branches';
