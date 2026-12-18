@@ -13,6 +13,7 @@ class AuthHeader extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.onBack,
+    this.compact = false,
   });
 
   final String title;
@@ -20,6 +21,9 @@ class AuthHeader extends StatelessWidget {
 
   /// Defaults to popping the route.
   final VoidCallback? onBack;
+
+  /// Tighter gaps, for tall content on a short phone.
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -46,9 +50,9 @@ class AuthHeader extends StatelessWidget {
         ),
         const SizedBox(height: 3),
         const BrandMark(size: 69),
-        const SizedBox(height: 49),
+        SizedBox(height: compact ? 26 : 49),
         Text(title, textAlign: TextAlign.center, style: AppTextStyles.title),
-        const SizedBox(height: 29),
+        SizedBox(height: compact ? 14 : 29),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 7),
           child: Text(

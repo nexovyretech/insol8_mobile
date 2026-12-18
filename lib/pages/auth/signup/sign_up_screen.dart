@@ -290,10 +290,19 @@ class _SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     final isVerification = _step == 2;
+    // The sign-in line ends 48 above the screen edge, as in Figma, counting
+    // any system navigation area the phone already reserves.
+    final bottomGap = (48 - MediaQuery.viewPaddingOf(context).bottom).clamp(
+      14.0,
+      48.0,
+    );
     return Scaffold(
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
+            // Figma's spacing needs about 750 of height; shorter phones get
+            // tighter gaps so the sign-in line stays on screen.
+            final compact = constraints.maxHeight - bottomGap < 750;
             return ScrollConfiguration(
               behavior: ScrollConfiguration.of(context)
                   .copyWith(scrollbars: false),
@@ -307,7 +316,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       AppSpacing.authHorizontal(context),
                       0,
                       AppSpacing.authHorizontal(context),
-                      14,
+                      bottomGap,
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -317,6 +326,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           children: [
                             AuthHeader(
                               title: 'Create your Account',
+                              compact: compact,
                               subtitle: 'Set up your account to start managing your InSOL8 system.',
                               onBack: () {
                                 if (_step > (_isVerified ? 3 : 0)) {
@@ -329,7 +339,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 }
                               },
                             ),
-                            const SizedBox(height: 30),
+                            SizedBox(height: compact ? 20 : 30),
                             SignupProgress(
                               activeStep: isVerification
                                   ? 1

@@ -10,6 +10,7 @@ import 'package:insol8_mobile/pages/legal/legal_document_page.dart';
 import 'package:insol8_mobile/services/auth_repository.dart';
 import 'package:insol8_mobile/theme/app_theme.dart';
 import 'package:insol8_mobile/widgets/auth/signup_progress.dart';
+import 'package:insol8_mobile/widgets/error_banner.dart';
 
 // The auth screens on common narrow phones. An overflow is reported as an
 // exception during layout, which fails the test.
@@ -95,4 +96,37 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the name step shows one notice for both fields', (tester) async {
+    // Tall enough that nothing scrolls with the wide test font.
+    const size = Size(360, 1100);
+    await _pump(tester, const SignUpScreen(authRepository: _auth), size);
+    final first = find.byType(TextFormField).at(0);
+    final last = find.byType(TextFormField).at(1);
+
+    Future<void> type(Finder field, String text) async {
+      await tester.enterText(field, text);
+      await tester.pump();
+      await tester.pump();
+    }
+
+    String notice() =>
+        tester.widget<ErrorBanner>(find.byType(ErrorBanner)).message;
+
+    await type(first, 'J');
+    await type(first, '');
+    expect(notice(), 'Enter your first and last name.');
+    expect(
+      tester.getTopLeft(find.byType(ErrorBanner)).dy,
+      greaterThan(tester.getBottomLeft(last).dy),
+    );
+
+    await type(first, 'Jane');
+    expect(notice(), 'Enter your last name.');
+    await type(last, 'Doe');
+    expect(find.byType(ErrorBanner), findsNothing);
+
+    // The sign-in line keeps clear of the bottom edge.
+    expect(size.height - tester.getRect(find.text('Sign in')).bottom, 48);
+  });
 }

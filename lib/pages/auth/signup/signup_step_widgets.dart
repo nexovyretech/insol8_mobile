@@ -10,10 +10,11 @@ import 'package:insol8_mobile/widgets/auth/auth_password_field.dart';
 import 'package:insol8_mobile/widgets/auth/auth_text_field.dart';
 import 'package:insol8_mobile/widgets/auth/phone_number_field.dart';
 import 'package:insol8_mobile/widgets/auth/verification_code_input.dart';
+import 'package:insol8_mobile/widgets/error_banner.dart';
 import 'package:insol8_mobile/widgets/password_requirements.dart';
 import 'package:insol8_mobile/widgets/resend_code_link.dart';
 
-class SignUpNameStep extends StatelessWidget {
+class SignUpNameStep extends StatefulWidget {
   const SignUpNameStep({
     super.key,
     required this.firstNameController,
@@ -28,7 +29,27 @@ class SignUpNameStep extends StatelessWidget {
   final FormFieldValidator<String> validateLastName;
 
   @override
+  State<SignUpNameStep> createState() => _SignUpNameStepState();
+}
+
+class _SignUpNameStepState extends State<SignUpNameStep> {
+  String? _firstNameError;
+  String? _lastNameError;
+
+  /// One notice for both fields.
+  String? get _error {
+    final first = _firstNameError;
+    final last = _lastNameError;
+    if (first == null || last == null) return first ?? last;
+    final bothEmpty =
+        widget.firstNameController.text.trim().isEmpty &&
+        widget.lastNameController.text.trim().isEmpty;
+    return bothEmpty ? 'Enter your first and last name.' : '$first\n$last';
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final error = _error;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -38,20 +59,23 @@ class SignUpNameStep extends StatelessWidget {
         ),
         const SizedBox(height: 31),
         AuthTextField(
-          controller: firstNameController,
+          controller: widget.firstNameController,
           hintText: 'Enter your first name',
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
-          validator: validateFirstName,
+          validator: widget.validateFirstName,
+          onErrorChanged: (error) => setState(() => _firstNameError = error),
         ),
         const SizedBox(height: 9),
         AuthTextField(
-          controller: lastNameController,
+          controller: widget.lastNameController,
           hintText: 'Enter your last name',
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
-          validator: validateLastName,
+          validator: widget.validateLastName,
+          onErrorChanged: (error) => setState(() => _lastNameError = error),
         ),
+        if (error != null) ...[const SizedBox(height: 8), ErrorBanner(error)],
       ],
     );
   }

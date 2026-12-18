@@ -39,6 +39,7 @@ class FieldWithErrorBanner extends StatefulWidget {
     required this.builder,
     this.validator,
     this.message,
+    this.onErrorChanged,
   });
 
   /// For the field's decoration: keeps the red outline, drops the inline text.
@@ -47,6 +48,10 @@ class FieldWithErrorBanner extends StatefulWidget {
   final TextEditingController controller;
   final String? Function(String?)? validator;
   final String? message;
+
+  /// When set, the validation error is reported here instead of shown under
+  /// the field, so a page can show one banner for several fields.
+  final ValueChanged<String?>? onErrorChanged;
   final Widget Function(
     BuildContext context,
     String? Function(String?)? validator,
@@ -82,7 +87,12 @@ class _FieldWithErrorBannerState extends State<FieldWithErrorBanner> {
   }
 
   void _onChanged() {
-    if (mounted && _error != null) setState(() => _error = null);
+    if (mounted && _error != null) _setError(null);
+  }
+
+  void _setError(String? error) {
+    setState(() => _error = error);
+    widget.onErrorChanged?.call(error);
   }
 
   String? _validate(String? value) {
@@ -90,7 +100,7 @@ class _FieldWithErrorBannerState extends State<FieldWithErrorBanner> {
     if (error != _error) {
       // Validation runs during a build; show the result on the next frame.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() => _error = error);
+        if (mounted) _setError(error);
       });
     }
     return error;
@@ -98,7 +108,8 @@ class _FieldWithErrorBannerState extends State<FieldWithErrorBanner> {
 
   @override
   Widget build(BuildContext context) {
-    final shown = widget.message ?? _error;
+    final shown =
+        widget.message ?? (widget.onErrorChanged == null ? _error : null);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
