@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:insol8_mobile/main.dart';
 import 'package:insol8_mobile/models/sign_up_data.dart';
@@ -188,6 +189,14 @@ Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  testWidgets('the status bar has no band behind it', (tester) async {
+    await tester.pumpWidget(_previewApp());
+    await _pumpFrames(tester);
+    final style = SystemChrome.latestStyle!;
+    expect(style.statusBarColor, Colors.transparent);
+    expect(style.statusBarIconBrightness, Brightness.dark);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   testWidgets('changing signup contact method starts with an empty field', (
     WidgetTester tester,
   ) async {

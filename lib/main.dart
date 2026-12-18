@@ -3,12 +3,12 @@ import 'dart:convert';
 import 'package:amplify_auth_cognito/amplify_auth_cognito.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:insol8_mobile/amplifyconfiguration.dart';
 import 'package:insol8_mobile/routes/app_route_registry.dart';
 import 'package:insol8_mobile/routes/app_routes.dart';
-import 'package:insol8_mobile/routes/status_bar_observer.dart';
 import 'package:insol8_mobile/services/analytics_repository.dart';
 import 'package:insol8_mobile/services/api_branch_repository.dart';
 import 'package:insol8_mobile/services/api_device_repository.dart';
@@ -111,7 +111,6 @@ class Insol8App extends StatelessWidget {
 
   /// Lets [AppUpdateListener], which sits above the navigator, show dialogs.
   static final _navigatorKey = GlobalKey<NavigatorState>();
-  static final _statusBar = StatusBarObserver();
 
   @override
   Widget build(BuildContext context) {
@@ -120,11 +119,19 @@ class Insol8App extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       navigatorKey: _navigatorKey,
-      navigatorObservers: [_statusBar],
-      builder: (context, child) => AppUpdateListener(
-        service: appUpdateService,
-        navigatorKey: _navigatorKey,
-        child: child ?? const SizedBox.shrink(),
+      // Without this, Android puts a grey band behind the status bar. Pages
+      // that set their own style still win.
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: const SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.dark,
+          statusBarBrightness: Brightness.light,
+        ),
+        child: AppUpdateListener(
+          service: appUpdateService,
+          navigatorKey: _navigatorKey,
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
       initialRoute: initialRoute,
       routes: AppRouteRegistry.build(
