@@ -157,11 +157,15 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
         ),
       ],
     );
-    if (shown == null) return row;
+    // The row keeps the same place in the tree with or without an error;
+    // otherwise the field is recreated and the keyboard closes mid-typing.
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
-      children: [row, const SizedBox(height: 8), ErrorBanner(shown)],
+      children: [
+        row,
+        if (shown != null) ...[const SizedBox(height: 8), ErrorBanner(shown)],
+      ],
     );
   }
 }
