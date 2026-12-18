@@ -6,7 +6,7 @@ import 'package:insol8_mobile/routes/app_routes.dart';
 import 'package:insol8_mobile/services/auth_repository.dart';
 import 'package:insol8_mobile/theme/app_theme.dart';
 import 'package:insol8_mobile/widgets/auth/auth_motion.dart';
-import 'package:insol8_mobile/widgets/auth/liquid_logo.dart';
+import 'package:insol8_mobile/widgets/auth/handwritten_logo.dart';
 import 'package:insol8_mobile/widgets/error_banner.dart';
 
 Widget _app(Widget home, {bool reduceMotion = false}) => MaterialApp(
@@ -166,7 +166,7 @@ void main() {
         navigatorKey: navigator,
         initialRoute: AppRoutes.getStarted,
         routes: {
-          AppRoutes.getStarted: (_) => const Scaffold(body: LiquidLogo()),
+          AppRoutes.getStarted: (_) => const Scaffold(body: HandwrittenLogo()),
           AppRoutes.login: (_) => const Scaffold(body: Text('login')),
         },
       ),
@@ -191,7 +191,7 @@ void main() {
   testWidgets('the landing logo is still when animations are off', (
     tester,
   ) async {
-    await tester.pumpWidget(_app(const LiquidLogo(), reduceMotion: true));
+    await tester.pumpWidget(_app(const HandwrittenLogo(), reduceMotion: true));
     await tester.pump();
     expect(tester.hasRunningAnimations, isFalse);
   });

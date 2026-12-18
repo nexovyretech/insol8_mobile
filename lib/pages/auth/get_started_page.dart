@@ -5,7 +5,7 @@ import 'package:insol8_mobile/theme/app_colors.dart';
 import 'package:insol8_mobile/theme/app_spacing.dart';
 import 'package:insol8_mobile/theme/app_text_styles.dart';
 import 'package:insol8_mobile/widgets/auth/auth_motion.dart';
-import 'package:insol8_mobile/widgets/auth/liquid_logo.dart';
+import 'package:insol8_mobile/widgets/auth/handwritten_logo.dart';
 
 class GetStartedPage extends StatelessWidget {
   const GetStartedPage({super.key});
@@ -46,7 +46,7 @@ class GetStartedPage extends StatelessWidget {
                         child: Column(
                           children: [
                             const Spacer(flex: 5),
-                            const LiquidLogo(),
+                            const HandwrittenLogo(),
                             const Spacer(flex: 4),
                             EntranceFade(
                               order: 1,
