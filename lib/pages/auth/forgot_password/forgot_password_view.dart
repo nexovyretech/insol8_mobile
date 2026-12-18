@@ -81,10 +81,10 @@ class ForgotPasswordView extends StatelessWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.authHorizontal,
+          padding: EdgeInsets.fromLTRB(
+            AppSpacing.authHorizontal(context),
             0,
-            AppSpacing.authHorizontal,
+            AppSpacing.authHorizontal(context),
             AppSpacing.pageVertical,
           ),
           child: Column(

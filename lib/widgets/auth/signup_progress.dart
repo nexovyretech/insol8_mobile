@@ -23,8 +23,7 @@ class SignupProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    final row = Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         for (var index = 0; index < _labels.length; index++) ...[
@@ -34,23 +33,31 @@ class SignupProgress extends StatelessWidget {
             active: index <= activeStep,
           ),
           if (index < _labels.length - 1)
-            Container(
-              width: _bar,
-              height: 3,
-              margin: const EdgeInsets.only(
-                top: (_dot - 3) / 2,
-                left: _barGap,
-                right: _barGap,
-              ),
-              decoration: BoxDecoration(
-                color: index < activeStep
-                    ? AppColors.primary
-                    : AppColors.inactive,
-                borderRadius: BorderRadius.circular(8),
+            Expanded(
+              child: Container(
+                height: 3,
+                margin: const EdgeInsets.only(
+                  top: (_dot - 3) / 2,
+                  left: _barGap,
+                  right: _barGap,
+                ),
+                decoration: BoxDecoration(
+                  color: index < activeStep
+                      ? AppColors.primary
+                      : AppColors.inactive,
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
             ),
         ],
       ],
+    );
+    // Figma size at most; the bars shrink on narrow phones.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(
+        maxWidth: 4 * _dot + 3 * (_bar + 2 * _barGap),
+      ),
+      child: row,
     );
   }
 }

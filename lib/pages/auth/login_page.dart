@@ -136,10 +136,10 @@ class _LoginPageState extends State<LoginPage> {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.authHorizontal,
+                padding: EdgeInsets.fromLTRB(
+                  AppSpacing.authHorizontal(context),
                   0,
-                  AppSpacing.authHorizontal,
+                  AppSpacing.authHorizontal(context),
                   AppSpacing.pageVertical,
                 ),
                 child: Column(
@@ -197,17 +197,18 @@ class _LoginPageState extends State<LoginPage> {
                                 setState(() => _rememberMe = value),
                           ),
                           const SizedBox(width: 7),
-                          GestureDetector(
-                            onTap: () =>
-                                setState(() => _rememberMe = !_rememberMe),
-                            child: Text(
-                              'Remember me',
-                              style: AppTextStyles.caption.copyWith(
-                                color: Colors.black,
+                          Expanded(
+                            child: GestureDetector(
+                              onTap: () =>
+                                  setState(() => _rememberMe = !_rememberMe),
+                              child: Text(
+                                'Remember me',
+                                style: AppTextStyles.caption.copyWith(
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ),
-                          const Spacer(),
                           TextButton(
                             onPressed: _requestPasswordReset,
                             style: TextButton.styleFrom(
@@ -225,17 +226,24 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(height: 31),
                     Row(
                       children: [
-                        TextButton(
-                          onPressed: () =>
-                              Navigator.of(context).pushNamed(AppRoutes.signUp),
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.black,
-                            padding: const EdgeInsets.symmetric(horizontal: 7),
-                            textStyle: AppTextStyles.subtitle,
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton(
+                              onPressed: () =>
+                                  Navigator.of(context)
+                                      .pushNamed(AppRoutes.signUp),
+                              style: TextButton.styleFrom(
+                                foregroundColor: Colors.black,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 7,
+                                ),
+                                textStyle: AppTextStyles.subtitle,
+                              ),
+                              child: const Text('Create Account'),
+                            ),
                           ),
-                          child: const Text('Create Account'),
                         ),
-                        const Spacer(),
                         SizedBox(
                           width: 132,
                           child: PrimaryButton(

@@ -303,10 +303,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.authHorizontal,
+                    padding: EdgeInsets.fromLTRB(
+                      AppSpacing.authHorizontal(context),
                       0,
-                      AppSpacing.authHorizontal,
+                      AppSpacing.authHorizontal(context),
                       14,
                     ),
                     child: Column(
@@ -317,8 +317,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           children: [
                             AuthHeader(
                               title: 'Create your Account',
-                              subtitle:
-                                  'Set up your account to start managing your InSOL8 system.',
+                              subtitle: 'Set up your account to start managing your InSOL8 system.',
                               onBack: () {
                                 if (_step > (_isVerified ? 3 : 0)) {
                                   setState(() {
@@ -336,15 +335,21 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   ? 1
                                   : (_step < 2 ? _step : _step - 1),
                             ),
-                            const SizedBox(height: 46),
+                            const SizedBox(height: 28),
+                            // Stays right under the tracker; spare height
+                            // goes above the button.
+                            Form(
+                              key: _formKey,
+                              // Errors show while typing, since Continue stays
+                              // off until the step is valid.
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: _buildStepContent(context),
+                              ),
+                            ),
                           ],
-                        ),
-                        Form(
-                          key: _formKey,
-                          // Errors show while typing, since Continue stays
-                          // off until the step is valid.
-                          autovalidateMode: AutovalidateMode.onUserInteraction,
-                          child: _buildStepContent(context),
                         ),
                         Column(
                           mainAxisSize: MainAxisSize.min,
@@ -365,12 +370,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               enabled: _hasCurrentStepInput,
                             ),
                             const SizedBox(height: 17),
-                            Padding(
-                              padding: EdgeInsets.zero,
-                              child: SignUpSignInPrompt(
-                                onTap: _showSignInNotice,
-                              ),
-                            ),
+                            SignUpSignInPrompt(onTap: _showSignInNotice),
                           ],
                         ),
                       ],

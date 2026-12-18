@@ -78,10 +78,15 @@ class GoogleSignInButton extends StatelessWidget {
               semanticsLabel: 'Google',
             ),
             const SizedBox(width: 10),
-            Text(
-              'Continue with Google',
-              style: AppTextStyles.action.copyWith(
-                color: AppColors.background,
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  'Continue with Google',
+                  style: AppTextStyles.action.copyWith(
+                    color: AppColors.background,
+                  ),
+                ),
               ),
             ),
           ],
